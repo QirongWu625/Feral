@@ -1,26 +1,99 @@
 <p align="center">
-  <img src="textures/lava.svg" width="24%" alt="lava texture, animated">
-  <img src="textures/clouds.svg" width="24%" alt="cloud texture, animated">
-  <img src="textures/ink.svg" width="24%" alt="ink texture, animated">
-  <img src="textures/jade.svg" width="24%" alt="jade texture, animated">
+  <a href="https://qirongwu625.github.io/feral/"><img src="assets/banner.svg" width="100%" alt="FERAL, the letters filled with moving lava. Images that paint themselves."></a>
 </p>
 
-<p align="center"><sub>If these are moving, you are watching the technique work, because a README cannot run scripts.<br>
-If they are blank or still, your viewer does not run SVG filters inside images; one frozen frame of each texture is below.</sub></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/one_texture-about_6_KB-b8431f?style=flat-square&labelColor=14161b&color=b8431f" alt="one texture: about 6 KB">
+  <img src="https://img.shields.io/badge/JavaScript-0_lines-b8431f?style=flat-square&labelColor=14161b&color=b8431f" alt="JavaScript: 0 lines">
+  <img src="https://img.shields.io/badge/trained_parameters-233-b8431f?style=flat-square&labelColor=14161b&color=b8431f" alt="trained parameters: 233">
+  <img src="https://img.shields.io/badge/licence-MIT_+_CC0-b8431f?style=flat-square&labelColor=14161b&color=b8431f" alt="licence: MIT + CC0">
+</p>
 
-<p align="center"><b><a href="https://qirongwu625.github.io/feral/">Live demos: qirongwu625.github.io/feral</a></b></p>
+<p align="center">
+  <a href="https://qirongwu625.github.io/feral/"><b>Live demos</b></a> &nbsp;·&nbsp;
+  <a href="#how-a-picture-is-computed">How it works</a> &nbsp;·&nbsp;
+  <a href="#train-your-own">Train your own</a> &nbsp;·&nbsp;
+  <a href="#limitations">Limitations</a>
+</p>
 
-<p align="center"><img src="assets/contact.jpg" width="640" alt="one still frame of each of the nine textures"></p>
+<p align="center">
+  Feral treats SVG filter primitives (<code>feTurbulence</code>, <code>feColorMatrix</code>, ...; <code>fe</code> is their prefix) as the layers of a very small
+  neural network: about 230 numbers, trained by gradient descent to turn the format's built-in noise into lava, marble, ink or clouds.
+  The trained numbers are written back as attributes of an ordinary <code>.svg</code> file, so a browser that draws the image is running
+  the network, with no JavaScript, no WebGL and no video.
+</p>
 
-# Feral
+<table align="center">
+  <tr>
+    <td align="center" width="33%"><a href="textures/lava.svg"><img src="textures/lava.svg" width="240" height="240" alt="lava texture, animated"></a><br><b>lava</b><br><sub>233 parameters<br>6,371 bytes</sub></td>
+    <td align="center" width="33%"><a href="textures/clouds.svg"><img src="textures/clouds.svg" width="240" height="240" alt="clouds texture, animated"></a><br><b>clouds</b><br><sub>233 parameters<br>6,398 bytes</sub></td>
+    <td align="center" width="33%"><a href="textures/marble.svg"><img src="textures/marble.svg" width="240" height="240" alt="marble texture, animated"></a><br><b>marble</b><br><sub>233 parameters<br>6,366 bytes</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="textures/ink.svg"><img src="textures/ink.svg" width="240" height="240" alt="ink texture, animated"></a><br><b>ink</b><br><sub>233 parameters<br>6,412 bytes</sub></td>
+    <td align="center" width="33%"><a href="textures/jade.svg"><img src="textures/jade.svg" width="240" height="240" alt="jade texture, animated"></a><br><b>jade</b><br><sub>233 parameters<br>6,372 bytes</sub></td>
+    <td align="center" width="33%"><a href="textures/onyx.svg"><img src="textures/onyx.svg" width="240" height="240" alt="onyx texture, animated"></a><br><b>onyx</b><br><sub>281 parameters<br>6,685 bytes</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="textures/rust.svg"><img src="textures/rust.svg" width="240" height="240" alt="rust texture, animated"></a><br><b>rust</b><br><sub>233 parameters<br>6,419 bytes</sub></td>
+    <td align="center" width="33%"><a href="textures/nebula.svg"><img src="textures/nebula.svg" width="240" height="240" alt="nebula texture, animated"></a><br><b>nebula</b><br><sub>233 parameters<br>6,382 bytes</sub></td>
+    <td align="center" width="33%"><a href="textures/creatures.svg"><img src="textures/creatures.svg" width="240" height="240" alt="creatures texture, animated"></a><br><b>creatures</b><br><sub>152 parameters<br>10,498 bytes</sub></td>
+  </tr>
+</table>
 
-**Animated textures as trained SVG filter graphs. One image file, about 6 KB, zero script.**
+<p align="center"><sub><i>These are nine plain image files, drawn live by your browser. Nothing on this page runs a script.</i></sub></p>
 
-`fe` is the prefix of every SVG filter primitive (`feTurbulence`, `feColorMatrix`, ...). This project treats
-those primitives as the layers of a very small neural network: about 230 numbers, trained by gradient
-descent to turn the format's built-in noise generator into lava, marble, ink or clouds. The trained numbers
-are written back as attributes of an ordinary `.svg` file. A browser that draws the file is running the
-network, sixty times a second, with no JavaScript, no WebGL, no video and no network request.
+## Why
+
+- **It works wherever an image works.** `<img>`, CSS `background`, `background-clip: text`,
+  and Markdown images where the host serves SVG as it is. See the [live demos](https://qirongwu625.github.io/feral/).
+- **A few KB instead of a video loop.** About 6.4 KB raw, 1.9 KB gzipped, against 1.2 MB for ten seconds
+  of H.264.
+- **It does not reach the end of a loop.** There is no clip to restart, so no seam.
+- **Resolution independent.** The picture is computed at whatever size it is shown: a 32 px avatar and a
+  4K background are the same file.
+- **No script.** It survives content policies that forbid JavaScript, and it cannot break when a bundle
+  fails to load.
+
+## Use a texture
+
+The files in [`textures/`](textures) are CC0. Copy one and point at it:
+
+```html
+<img src="lava.svg" width="512" height="512" alt="">
+```
+
+```css
+.hero  { background: url(lava.svg) center / cover; }
+.title { background: url(lava.svg) center / cover;
+         -webkit-background-clip: text; background-clip: text; color: transparent; }
+```
+
+For visitors who ask for reduced motion, serve a frozen copy (still an SVG, about 4 KB):
+
+```sh
+python -m feral.export textures/lava.svg --freeze 15 --out lava-still.svg
+```
+
+```html
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="lava-still.svg">
+  <img src="lava.svg" alt="">
+</picture>
+```
+
+## Demos
+
+Five pages, plain HTML and CSS with no script, live at **<https://qirongwu625.github.io/feral/>**.
+The source is in [`docs/`](docs); it also works opened from disk.
+
+| page | shows |
+| --- | --- |
+| [index](https://qirongwu625.github.io/feral/index.html) | every texture with its parameter count, primitive count and size |
+| [materials](https://qirongwu625.github.io/feral/materials.html) | a button, a card, a headline and a sidebar, each textured with one CSS rule |
+| [avatars](https://qirongwu625.github.io/feral/avatars.html) | sixteen changing avatars cut from one 10 KB file with `background-position` |
+| [any size](https://qirongwu625.github.io/feral/any-size.html) | one file at 32 px, 256 px and full width |
+| [weight](https://qirongwu625.github.io/feral/weight.html) | a page that states its own total size in bytes |
 
 ## Numbers
 
@@ -220,58 +293,6 @@ training on the pattern.
 reference code in the SVG specification. Against Chrome it correlates 0.996 to 0.99996 on twelve test cases
 (`python -m feral.check_turbulence`).
 
-## Why use it
-
-- **It works wherever an image works.** `<img>`, CSS `background`, `background-clip: text`,
-  and Markdown images where the host serves SVG as it is. See the [demos](docs).
-- **A few KB instead of a video loop.** About 6.4 KB raw, 1.9 KB gzipped, against 1.2 MB for ten seconds
-  of H.264.
-- **It does not reach the end of a loop.** There is no clip to restart, so no seam.
-- **Resolution independent.** The picture is computed at whatever size it is shown: a 32 px avatar and a
-  4K background are the same file.
-- **No script.** It survives content policies that forbid JavaScript, and it cannot break when a bundle
-  fails to load.
-
-## Use a texture
-
-The files in [`textures/`](textures) are CC0. Copy one and point at it:
-
-```html
-<img src="lava.svg" width="512" height="512" alt="">
-```
-
-```css
-.hero  { background: url(lava.svg) center / cover; }
-.title { background: url(lava.svg) center / cover;
-         -webkit-background-clip: text; background-clip: text; color: transparent; }
-```
-
-For visitors who ask for reduced motion, serve a frozen copy (still an SVG, about 4 KB):
-
-```sh
-python -m feral.export textures/lava.svg --freeze 15 --out lava-still.svg
-```
-
-```html
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="lava-still.svg">
-  <img src="lava.svg" alt="">
-</picture>
-```
-
-## Demos
-
-Five pages, plain HTML and CSS with no script, live at **<https://qirongwu625.github.io/feral/>**.
-The source is in [`docs/`](docs); it also works opened from disk.
-
-| page | shows |
-| --- | --- |
-| [index](https://qirongwu625.github.io/feral/index.html) | every texture with its parameter count, primitive count and size |
-| [materials](https://qirongwu625.github.io/feral/materials.html) | a button, a card, a headline and a sidebar, each textured with one CSS rule |
-| [avatars](https://qirongwu625.github.io/feral/avatars.html) | sixteen changing avatars cut from one 10 KB file with `background-position` |
-| [any size](https://qirongwu625.github.io/feral/any-size.html) | one file at 32 px, 256 px and full width |
-| [weight](https://qirongwu625.github.io/feral/weight.html) | a page that states its own total size in bytes |
-
 ## Train your own
 
 ```sh
@@ -308,6 +329,7 @@ feral/
 scripts/
   fetch_exemplars.py   download the exemplar photos
   build_docs.py        build docs/ and the contact sheet
+  build_banner.py      build assets/banner.svg, the README banner
   shoot_docs.py        screenshot and check the demo pages
   video_size.py        size of the same picture as a video
 textures/              the nine SVG files
@@ -354,3 +376,9 @@ to be exported as a plain animated image.
 Code: MIT. Texture files in `textures/` and `docs/textures/`: CC0. See [LICENSE](LICENSE).
 Exemplar photographs are public domain or CC0 and are listed with their sources in [CREDITS.md](CREDITS.md);
 they are downloaded on demand and are not part of this repository.
+
+<details>
+<summary>Static preview, for viewers that do not animate SVG</summary>
+<br>
+<p align="center"><img src="assets/contact.jpg" width="640" alt="one still frame of each of the nine textures"></p>
+</details>
