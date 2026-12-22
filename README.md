@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://qirongwu625.github.io/feral/"><img src="assets/banner.svg" width="100%" alt="FERAL, the letters filled with moving lava. Images that paint themselves."></a>
+  <a href="https://qirongwu625.github.io/Feral/"><img src="assets/banner.svg" width="100%" alt="FERAL, the letters filled with moving lava. Images that paint themselves."></a>
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://qirongwu625.github.io/feral/"><b>Live demos</b></a> &nbsp;·&nbsp;
+  <a href="https://qirongwu625.github.io/Feral/"><b>Live demos</b></a> &nbsp;·&nbsp;
   <a href="#how-a-picture-is-computed">How it works</a> &nbsp;·&nbsp;
   <a href="#train-your-own">Train your own</a> &nbsp;·&nbsp;
   <a href="#limitations">Limitations</a>
@@ -46,7 +46,7 @@
 ## Why
 
 - **It works wherever an image works.** `<img>`, CSS `background`, `background-clip: text`,
-  and Markdown images where the host serves SVG as it is. See the [live demos](https://qirongwu625.github.io/feral/).
+  and Markdown images where the host serves SVG as it is. See the [live demos](https://qirongwu625.github.io/Feral/).
 - **A few KB instead of a video loop.** About 6.4 KB raw, 1.9 KB gzipped, against 1.2 MB for ten seconds
   of H.264.
 - **It does not reach the end of a loop.** There is no clip to restart, so no seam.
@@ -84,16 +84,16 @@ python -m feral.export textures/lava.svg --freeze 15 --out lava-still.svg
 
 ## Demos
 
-Five pages, plain HTML and CSS with no script, live at **<https://qirongwu625.github.io/feral/>**.
+Five pages, plain HTML and CSS with no script, live at **<https://qirongwu625.github.io/Feral/>**.
 The source is in [`docs/`](docs); it also works opened from disk.
 
 | page | shows |
 | --- | --- |
-| [index](https://qirongwu625.github.io/feral/index.html) | every texture with its parameter count, primitive count and size |
-| [materials](https://qirongwu625.github.io/feral/materials.html) | a button, a card, a headline and a sidebar, each textured with one CSS rule |
-| [avatars](https://qirongwu625.github.io/feral/avatars.html) | sixteen changing avatars cut from one 10 KB file with `background-position` |
-| [any size](https://qirongwu625.github.io/feral/any-size.html) | one file at 32 px, 256 px and full width |
-| [weight](https://qirongwu625.github.io/feral/weight.html) | a page that states its own total size in bytes |
+| [index](https://qirongwu625.github.io/Feral/index.html) | every texture with its parameter count, primitive count and size |
+| [materials](https://qirongwu625.github.io/Feral/materials.html) | a button, a card, a headline and a sidebar, each textured with one CSS rule |
+| [avatars](https://qirongwu625.github.io/Feral/avatars.html) | sixteen changing avatars cut from one 10 KB file with `background-position` |
+| [any size](https://qirongwu625.github.io/Feral/any-size.html) | one file at 32 px, 256 px and full width |
+| [weight](https://qirongwu625.github.io/Feral/weight.html) | a page that states its own total size in bytes |
 
 ## Numbers
 
