@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# downloaded or generated, never committed
+.cache/
+exemplars/
+weights/
+*.pth
+*.preview.png
+runs/

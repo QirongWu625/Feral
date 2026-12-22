@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Feral: avatars</title>
+<meta name="claude:search" content="Sixteen default avatars that never stop changing, all cut from one 10 KB file. The file draws a 4 by 4 grid of creatures; each avatar shows one cell of it with background-size and background-position. A demo page for animated SVG textures made of trained filter graphs. Plain white page, system fonts, no script.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<style>
+.avatars { display: grid; grid-template-columns: repeat(4, 96px); gap: 16px; margin-bottom: 48px; }
+.avatar { width: 96px; height: 96px; border-radius: 50%; background: #12141c url(textures/creatures.svg) 0 0 / 400% 400%; }
+.people { list-style: none; padding: 0; margin: 0 0 48px; max-width: 360px; }
+.people li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.people .avatar { width: 40px; height: 40px; flex: none; }
+@media (max-width: 480px) { .avatars { grid-template-columns: repeat(4, 64px); } .avatars .avatar { width: 64px; height: 64px; } }
+</style>
+</head>
+<body>
+<main>
+<nav><b>Feral</b><a href="index.html">Textures</a><a href="materials.html">Materials</a><a href="avatars.html" aria-current=page>Avatars</a><a href="any-size.html">Any size</a><a href="weight.html">Weight</a></nav>
+<h1>Avatars</h1>
+<p class="lead">Sixteen default avatars that never stop changing, all cut from one 10 KB file. The file draws a 4 by 4 grid of creatures; each avatar shows one cell of it with background-size and background-position.</p>
+<div class="avatars"><div class="avatar" style="background-position: 0% 0%" role="img" aria-label="pixel creature 1"></div><div class="avatar" style="background-position: 33.33% 0%" role="img" aria-label="pixel creature 2"></div><div class="avatar" style="background-position: 66.67% 0%" role="img" aria-label="pixel creature 3"></div><div class="avatar" style="background-position: 100% 0%" role="img" aria-label="pixel creature 4"></div><div class="avatar" style="background-position: 0% 33.33%" role="img" aria-label="pixel creature 5"></div><div class="avatar" style="background-position: 33.33% 33.33%" role="img" aria-label="pixel creature 6"></div><div class="avatar" style="background-position: 66.67% 33.33%" role="img" aria-label="pixel creature 7"></div><div class="avatar" style="background-position: 100% 33.33%" role="img" aria-label="pixel creature 8"></div><div class="avatar" style="background-position: 0% 66.67%" role="img" aria-label="pixel creature 9"></div><div class="avatar" style="background-position: 33.33% 66.67%" role="img" aria-label="pixel creature 10"></div><div class="avatar" style="background-position: 66.67% 66.67%" role="img" aria-label="pixel creature 11"></div><div class="avatar" style="background-position: 100% 66.67%" role="img" aria-label="pixel creature 12"></div><div class="avatar" style="background-position: 0% 100%" role="img" aria-label="pixel creature 13"></div><div class="avatar" style="background-position: 33.33% 100%" role="img" aria-label="pixel creature 14"></div><div class="avatar" style="background-position: 66.67% 100%" role="img" aria-label="pixel creature 15"></div><div class="avatar" style="background-position: 100% 100%" role="img" aria-label="pixel creature 16"></div></div>
+<ul class="people"><li><div class="avatar" style="background-position: 33.33% 33.33%"></div><span>Guest 1</span></li><li><div class="avatar" style="background-position: 66.67% 0%"></div><span>Guest 2</span></li><li><div class="avatar" style="background-position: 100% 100%"></div><span>Guest 3</span></li></ul>
+<pre><code>.avatar {
+  background: url(textures/creatures.svg) 0 0 / 400% 400%;
+}
+.avatar:nth-child(2) { background-position: 33.33% 0; }</code></pre>
+</main>
+</body>
+</html>

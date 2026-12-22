@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Feral: materials</title>
+<meta name="claude:search" content="Textures as living materials on ordinary interface pieces. Each one is a CSS background pointing at an SVG file; the rule that does it is shown beside the piece. A demo page for animated SVG textures made of trained filter graphs. Plain white page, system fonts, no script.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<style>
+.m-button { background: #2b3a3c url(textures/onyx.svg) center / cover; font: inherit; font-weight: 650; color: #fff; padding: 12px 28px; border: 0; border-radius: 8px; }
+.m-card header { background: url(textures/clouds.svg) center / cover; height: 120px; }
+.m-headline { background: url(textures/lava.svg) center / cover; -webkit-background-clip: text; background-clip: text; color: transparent; font-size: clamp(64px, 15vw, 132px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; margin: 0; }
+.m-app aside { background: url(textures/marble.svg) center / cover; color: #2a2118; padding: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.m-card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 320px; }
+.m-card div { padding: 14px 16px 6px; }
+.m-app { display: grid; grid-template-columns: 140px minmax(0, 1fr); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-height: 220px; max-width: 420px; }
+.m-app > div { padding: 16px; }
+</style>
+</head>
+<body>
+<main>
+<nav><b>Feral</b><a href="index.html">Textures</a><a href="materials.html" aria-current=page>Materials</a><a href="avatars.html">Avatars</a><a href="any-size.html">Any size</a><a href="weight.html">Weight</a></nav>
+<h1>Materials</h1>
+<p class="lead">Textures as living materials on ordinary interface pieces. Each one is a CSS background pointing at an SVG file; the rule that does it is shown beside the piece.</p>
+<section class="row"><div><button class="m-button" type="button">Continue</button></div><div><h2>Button</h2><pre><code>.m-button {
+  background: #2b3a3c url(textures/onyx.svg) center / cover;
+}</code></pre></div></section>
+<section class="row"><div><article class="m-card"><header></header><div><h2>Weekly report</h2><p class="dim">The header is a 6 KB image.</p></div></article></div><div><h2>Card</h2><pre><code>.m-card header {
+  background: url(textures/clouds.svg) center / cover;
+}</code></pre></div></section>
+<section class="row"><div><p class="m-headline">Molten</p></div><div><h2>Headline</h2><pre><code>.m-headline {
+  background: url(textures/lava.svg) center / cover;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}</code></pre></div></section>
+<section class="row"><div><div class="m-app"><aside><b>Workspace</b><span>Inbox</span><span>Drafts</span><span>Archive</span></aside><div><h2>Inbox</h2><p class="dim">Nothing new.</p></div></div></div><div><h2>Sidebar</h2><pre><code>.m-app aside {
+  background: url(textures/marble.svg) center / cover;
+}</code></pre></div></section>
+</main>
+</body>
+</html>

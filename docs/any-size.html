@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Feral: any size</title>
+<meta name="claude:search" content="One 6,372-byte file at three sizes. Every length inside the file is in the picture&#x27;s own units, not in screen pixels, so the same picture is computed at whatever resolution the screen asks for. A demo page for animated SVG textures made of trained filter graphs. Plain white page, system fonts, no script.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<style>
+.sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px; margin-bottom: 32px; }
+.sizes .s32 { width: 32px; }
+.sizes .s256 { width: 256px; }
+.wide { width: 100%; height: 320px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+<nav><b>Feral</b><a href="index.html">Textures</a><a href="materials.html">Materials</a><a href="avatars.html">Avatars</a><a href="any-size.html" aria-current=page>Any size</a><a href="weight.html">Weight</a></nav>
+<h1>Any size</h1>
+<p class="lead">One 6,372-byte file at three sizes. Every length inside the file is in the picture's own units, not in screen pixels, so the same picture is computed at whatever resolution the screen asks for.</p>
+<div class="sizes"><figure><img class="s32" src="textures/jade.svg" width="32" height="32" alt="jade texture at 32 pixels"><figcaption>32 px</figcaption></figure><figure><img class="s256" src="textures/jade.svg" width="256" height="256" alt="jade texture at 256 pixels"><figcaption>256 px</figcaption></figure></div>
+<figure><img class="wide" src="textures/jade.svg" alt="jade texture across the full width"><figcaption>full width</figcaption></figure>
+</main>
+</body>
+</html>

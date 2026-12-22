@@ -1,0 +1,6 @@
+# Training and export
+torch>=2.2
+numpy
+pillow
+# Browser checks (uses the Chrome or Edge already installed; no browser download needed)
+playwright
