@@ -8,6 +8,8 @@
 <p align="center"><sub>If these are moving, you are watching the technique work, because a README cannot run scripts.<br>
 If they are blank or still, your viewer does not run SVG filters inside images; one frozen frame of each texture is below.</sub></p>
 
+<p align="center"><b><a href="https://qirongwu625.github.io/feral/">Live demos: qirongwu625.github.io/feral</a></b></p>
+
 <p align="center"><img src="assets/contact.jpg" width="640" alt="one still frame of each of the nine textures"></p>
 
 # Feral
@@ -68,14 +70,20 @@ flowchart LR
   D1 & D2 --> M[mix]
   M --> D3[warp]
   W1 -. map .-> D3
-  D3 --> B1[blur]
+```
+
+The last warp is then finished into a picture:
+
+```mermaid
+flowchart LR
+  D3[warp] --> B1[blur]
   D3 & B1 --> E1[mix]
   E1 --> T1[/curve/]
   T1 --> B2[blur]
   T1 --> OF[offset]
   T1 & OF --> E2[mix]
   E2 & B2 --> E3[mix]
-  E3 & L4 --> E4[mix]
+  L4([noise 4]) & E3 --> E4[mix]
   E4 --> OUT[/palette curve/]
   OUT --> P((picture))
 ```
@@ -253,16 +261,16 @@ python -m feral.export textures/lava.svg --freeze 15 --out lava-still.svg
 
 ## Demos
 
-Five pages in [`docs/`](docs), plain HTML and CSS with no script. Open `docs/index.html` from disk, or
-serve the folder with GitHub Pages.
+Five pages, plain HTML and CSS with no script, live at **<https://qirongwu625.github.io/feral/>**.
+The source is in [`docs/`](docs); it also works opened from disk.
 
 | page | shows |
 | --- | --- |
-| [index](docs/index.html) | every texture with its parameter count, primitive count and size |
-| [materials](docs/materials.html) | a button, a card, a headline and a sidebar, each textured with one CSS rule |
-| [avatars](docs/avatars.html) | sixteen changing avatars cut from one 10 KB file with `background-position` |
-| [any size](docs/any-size.html) | one file at 32 px, 256 px and full width |
-| [weight](docs/weight.html) | a page that states its own total size in bytes |
+| [index](https://qirongwu625.github.io/feral/index.html) | every texture with its parameter count, primitive count and size |
+| [materials](https://qirongwu625.github.io/feral/materials.html) | a button, a card, a headline and a sidebar, each textured with one CSS rule |
+| [avatars](https://qirongwu625.github.io/feral/avatars.html) | sixteen changing avatars cut from one 10 KB file with `background-position` |
+| [any size](https://qirongwu625.github.io/feral/any-size.html) | one file at 32 px, 256 px and full width |
+| [weight](https://qirongwu625.github.io/feral/weight.html) | a page that states its own total size in bytes |
 
 ## Train your own
 
